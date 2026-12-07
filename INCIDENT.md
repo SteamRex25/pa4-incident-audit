@@ -9,3 +9,9 @@ Symptom: the return on line 38 was returning 1 instead of 100
 Cause: the up and total variables inside uptime_percent were being devided rather than multiplied
 Fix: multiply the two variables to get the proper percentage
 Prevent: check equations to make sure you have the right math
+
+Fault 3: Missing Condition
+Symptom: the second uptime rounding test was failing due to being unable to assert the uptime percentage less than 100%
+Cause: there was a missing condition for uptime_percent that caused the function to return a 3 rather than 33.3.
+Fix: added a condition that handled percentages lower than 100% by having up and total devide before multiplying the result by 100 to return the proper percentage
+Prevent: have checks in place for all scenarios that don't cover 100% uptime or 0% uptime

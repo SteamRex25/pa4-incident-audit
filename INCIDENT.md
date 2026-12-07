@@ -19,5 +19,5 @@ Prevent: have checks in place for all scenarios that don't cover 100% uptime or 
 Fault 4: Bad latancy devision
 Symptom: the test for avg_latancy_ms was reporting an invalid assert when tested
 Cause: the devision logic for the variable was incorrect resulting in a number that was smaller than expected
-Fix: set the sum to devide by 2 rather than by the legnth of the records
-Prevent: adapt the devision logic per usecase rather than attempting to make a universal solution for scenarios that aren't needed
+Fix: set the sum to devide by len(up) rather than length of records
+Prevent: base devision on how many devices are up rather than the total amount of interfaces.

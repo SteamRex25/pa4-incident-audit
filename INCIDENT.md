@@ -21,3 +21,9 @@ Symptom: the test for avg_latancy_ms was reporting an invalid assert when tested
 Cause: the devision logic for the variable was incorrect resulting in a number that was smaller than expected
 Fix: set the sum to devide by len(up) rather than length of records
 Prevent: base devision on how many devices are up rather than the total amount of interfaces.
+
+Fault 5: Missing Copy
+Symptom: the docker file never actually copied the contents of server.py meaning functionality was lost
+Cause: the copy line for server.py was missing
+Fix: added it back in
+Prevent: make sure the docker file copies everything you need before deploying

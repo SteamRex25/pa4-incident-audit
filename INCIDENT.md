@@ -31,5 +31,11 @@ Prevent: make sure the docker file copies everything you need before deploying
 Fault 6: Incorrect Format
 Symptom: the ports were never assigned to linkwatch resulting in the site not being available
 Cause: the ports field in compose.yaml was formatted incorrectly
-Fix: correct the ports field so - "8818:8818" is on the line below "ports:" instead of the same line
+Fix: changed the ports field so - "8818:8818" is on the line below "ports:" instead of the same line
 Prevent: check the syntax before starting anything
+
+Fault 7: Wrong hosts specified
+Symptom: the site never recieved the list of specified hosts that it needed to operate.
+Cause: Site.yml had "hosts:" set to "webservers" instead of "web" as specified by invintory.ini.
+Fix: changed the hosts field to contain web so it could actually grab the host list.
+Prevent: check the names of every variable before testing.

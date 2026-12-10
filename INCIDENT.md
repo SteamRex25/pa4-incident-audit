@@ -39,3 +39,9 @@ Symptom: the site never recieved the list of specified hosts that it needed to o
 Cause: Site.yml had "hosts:" set to "webservers" instead of "web" as specified by invintory.ini.
 Fix: changed the hosts field to contain web so it could actually grab the host list.
 Prevent: check the names of every variable before testing.
+
+Fault 8: Missing container
+Symptom: there was a missing container that Ansible was expecting
+Cause: compose.yaml was only configured to create one container with an incorrect name
+Fix: added the second container and made sure both names were correct
+Prevent: make sure all containers are created before doing anything related to testing
